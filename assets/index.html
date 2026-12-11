@@ -6,53 +6,70 @@
 <title>Bíblia Falada</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#F7F1E5;color:#2B1B12;padding-bottom:84px}
-  header{background:linear-gradient(160deg,#5D4037,#3E2723);color:#FFF8E1;padding:28px 20px 22px;border-radius:0 0 28px 28px}
-  header .data{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#FFCC80}
+  :root{--fundo:#F7F1E5;--cartao:#FFFDF7;--borda:#E8DCC8;--texto:#2B1B12;--suave:#6D4C41;--rotulo:#A1887F;
+    --primaria:#3E2723;--primaria2:#5D4037;--sobre-primaria:#FFF8E1;--destaque:#FFCC80;--chip:#EFE6D5;--lendo:#F3E5C0}
+  body.tema-azul{--fundo:#EEF3F8;--cartao:#FFFFFF;--borda:#D3E0EE;--texto:#12283F;--suave:#35597E;--rotulo:#7C97B5;
+    --primaria:#123A63;--primaria2:#1D5C99;--sobre-primaria:#F2F8FF;--destaque:#A8D3FF;--chip:#E1ECF7;--lendo:#D6E9FB}
+  body.tema-verde{--fundo:#EFF5EC;--cartao:#FDFFFB;--borda:#D5E4CC;--texto:#1C3320;--suave:#3E6445;--rotulo:#84A58A;
+    --primaria:#1E4630;--primaria2:#2E6B45;--sobre-primaria:#F2FBF0;--destaque:#B9E3B0;--chip:#E2EFE0;--lendo:#DDF0D2}
+  body.tema-vinho{--fundo:#F8EFF1;--cartao:#FFFDFE;--borda:#EAD3DA;--texto:#38141F;--suave:#74384A;--rotulo:#B08291;
+    --primaria:#571C2E;--primaria2:#7E2A44;--sobre-primaria:#FFF5F7;--destaque:#F2B8C6;--chip:#F3E1E7;--lendo:#F6DCE4}
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--fundo);color:var(--texto);padding-bottom:84px}
+  header{background:linear-gradient(160deg,var(--primaria2),var(--primaria));color:var(--sobre-primaria);padding:28px 20px 22px;border-radius:0 0 28px 28px}
+  header .data{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--destaque)}
   header h1{margin:6px 0 0;font-family:Georgia,serif;font-size:30px;font-weight:600}
-  header .sub{margin-top:4px;color:#D7CCC8;font-size:14px}
+  header .sub{margin-top:4px;opacity:.85;font-size:14px}
   main{padding:16px;max-width:640px;margin:0 auto}
-  .card{background:#FFFDF7;border:1px solid #E8DCC8;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(62,39,35,.06)}
-  .rotulo{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#A1887F;font-weight:700}
+  .card{background:var(--cartao);border:1px solid var(--borda);border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .rotulo{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--rotulo);font-weight:700}
   .versiculo{font-family:Georgia,serif;font-size:20px;line-height:1.55;margin:10px 0}
-  .ref{font-weight:700;color:#6D4C41}
+  .ref{font-weight:700;color:var(--suave)}
   button{border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
-  .primario{background:#3E2723;color:#FFF8E1}
-  .secundario{background:#EFE6D5;color:#3E2723}
+  .primario{background:var(--primaria);color:var(--sobre-primaria)}
+  .secundario{background:var(--chip);color:var(--primaria)}
   .linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
   h2{font-family:Georgia,serif;font-size:22px;margin:18px 0 10px}
   .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-  .livro{background:#FFFDF7;border:1px solid #E8DCC8;border-radius:16px;padding:14px;text-align:left;font-size:16px;color:#2B1B12;width:100%}
-  .livro small{display:block;color:#A1887F;font-weight:400;margin-top:3px;font-size:13px}
-  .abas{display:flex;background:#EFE6D5;border-radius:999px;padding:4px;margin:12px 0}
-  .abas button{flex:1;background:transparent;color:#6D4C41;padding:10px}
-  .abas button.ativo{background:#3E2723;color:#FFF8E1}
+  .livro{background:var(--cartao);border:1px solid var(--borda);border-radius:16px;padding:14px;text-align:left;font-size:16px;color:var(--texto);width:100%}
+  .livro small{display:block;color:var(--rotulo);font-weight:400;margin-top:3px;font-size:13px}
+  .abas{display:flex;background:var(--chip);border-radius:999px;padding:4px;margin:12px 0}
+  .abas button{flex:1;background:transparent;color:var(--suave);padding:10px}
+  .abas button.ativo{background:var(--primaria);color:var(--sobre-primaria)}
   .capitulos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .capitulos button{background:#FFFDF7;border:1px solid #E8DCC8;color:#3E2723;padding:12px 0;border-radius:12px}
+  .capitulos button{background:var(--cartao);border:1px solid var(--borda);color:var(--primaria);padding:12px 0;border-radius:12px}
   .texto{font-family:Georgia,serif;line-height:1.75}
   .texto p{margin:0 0 10px;padding:4px 8px;border-radius:8px}
-  .texto .num{color:#B08D57;font-size:.72em;vertical-align:super;margin-right:4px;font-family:system-ui}
-  .texto p.lendo{background:#F3E5C0}
-  nav{position:fixed;left:0;right:0;bottom:0;background:#FFFDF7;border-top:1px solid #E8DCC8;display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
-  nav button{flex:1;background:transparent;color:#8D6E63;font-size:13px;padding:8px 0;border-radius:14px}
-  nav button.ativo{background:#EFE6D5;color:#3E2723}
+  .texto .num{color:var(--rotulo);font-size:.72em;vertical-align:super;margin-right:4px;font-family:system-ui}
+  .texto p.lendo{background:var(--lendo)}
+  nav{position:fixed;left:0;right:0;bottom:0;background:var(--cartao);border-top:1px solid var(--borda);display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  nav button{flex:1;background:transparent;color:var(--rotulo);font-size:13px;padding:8px 0;border-radius:14px}
+  nav button.ativo{background:var(--chip);color:var(--primaria)}
   nav .ico{display:block;font-size:20px;margin-bottom:2px}
-  input[type=search]{width:100%;padding:14px 18px;border-radius:999px;border:1px solid #E8DCC8;font-size:16px;background:#FFFDF7}
-  .campo{width:100%;padding:14px 18px;border-radius:14px;border:1px solid #E8DCC8;font-size:16px;background:#FFFDF7;margin:6px 0 12px}
-  label.rot{display:block;font-weight:700;color:#6D4C41;font-size:14px}
+  input[type=search]{width:100%;padding:14px 18px;border-radius:999px;border:1px solid var(--borda);font-size:16px;background:var(--cartao);color:var(--texto)}
+  .campo{width:100%;padding:14px 18px;border-radius:14px;border:1px solid var(--borda);font-size:16px;background:var(--cartao);color:var(--texto);margin:6px 0 12px}
+  label.rot{display:block;font-weight:700;color:var(--suave);font-size:14px}
   .erro{color:#B71C1C;font-weight:700;min-height:20px;margin:8px 0}
   .ok{color:#2E7D32;font-weight:700}
-  .resultado{padding:12px 4px;border-bottom:1px solid #EFE6D5}
+  .resultado{padding:12px 4px;border-bottom:1px solid var(--chip)}
   .resultado p{margin:4px 0;font-family:Georgia,serif;line-height:1.5}
   .oculto{display:none}
-  .player{position:sticky;top:0;background:#3E2723;color:#FFF8E1;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;z-index:5}
-  .player button{background:#FFF8E1;color:#3E2723;padding:9px 16px;font-size:14px}
+  .player{position:sticky;top:0;background:var(--primaria);color:var(--sobre-primaria);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;z-index:5}
+  .player button{background:var(--sobre-primaria);color:var(--primaria);padding:9px 16px;font-size:14px}
   .player select{border-radius:999px;padding:8px;border:0;font-size:14px}
-  .voltar{background:none;color:#6D4C41;padding:6px 0;font-size:16px}
+  .voltar{background:none;color:var(--suave);padding:6px 0;font-size:16px}
   .trilha h3{margin:4px 0;font-family:Georgia,serif}
-  .aula{padding:10px 0;border-bottom:1px solid #EFE6D5}
-  .aula p{margin:6px 0;line-height:1.6;color:#4E342E}
-  .pequeno{font-size:13px;color:#A1887F;text-align:center;margin-top:18px;line-height:1.5}
+  .aula{padding:10px 0;border-bottom:1px solid var(--chip)}
+  .aula p{margin:6px 0;line-height:1.6;color:var(--suave)}
+  .pequeno{font-size:13px;color:var(--rotulo);text-align:center;margin-top:18px;line-height:1.5}
+  .opcoes{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .opcao{flex:1;min-width:130px;background:var(--chip);color:var(--primaria);border:2px solid transparent;padding:14px 10px;border-radius:16px}
+  .opcao.ativa{border-color:var(--primaria);background:var(--cartao)}
+  .amostra{display:inline-block;width:22px;height:22px;border-radius:50%;vertical-align:-6px;margin-right:8px;border:2px solid rgba(0,0,0,.15)}
+  .ajuste-linha{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
+  .ajuste-linha .nome{font-weight:700}
+  .ajuste-linha .desc{color:var(--suave);font-size:14px;line-height:1.45;margin-top:2px}
+  input[type=range]{width:100%;accent-color:var(--primaria);margin:10px 0 2px}
+  .previa{font-family:Georgia,serif;line-height:1.6;background:var(--chip);border-radius:14px;padding:14px;margin-top:12px}
 </style>
 </head>
 <body>
@@ -75,7 +92,7 @@
     <div class="card" id="cardConta" style="display:none">
       <div class="rotulo">Sua conta</div>
       <p style="line-height:1.6;margin:8px 0 0">Entre ou crie uma conta para salvar seus dados neste aparelho: onde parou de ler, devocional e progresso dos estudos.</p>
-      <div class="linha"><button class="primario" onclick="mostrar('conta')">Entrar ou criar conta</button></div>
+      <div class="linha"><button class="primario" onclick="mostrar('ajustes')">Entrar ou criar conta</button></div>
     </div>
     <div class="card" id="cardContinuar" style="display:none">
       <div class="rotulo">Continue de onde parou</div>
@@ -123,12 +140,13 @@
         <button id="btnOuvir" onclick="alternarLeitura()">▶ Ouvir</button>
         <button onclick="parar()">Parar</button>
         <label style="font-size:13px">Voz
-          <select id="velocidade">
+          <select id="velocidade" onchange="definirVelocidade(this.value)">
             <option value="0.8">Lenta</option>
             <option value="0.95" selected>Normal</option>
             <option value="1.1">Rápida</option>
           </select>
         </label>
+        <button id="btnVoz" onclick="alternarVoz()">Voz feminina</button>
         <button onclick="fonte(-1)">A−</button>
         <button onclick="fonte(1)">A+</button>
       </div>
@@ -147,12 +165,63 @@
 
   <section id="tela-pergunte" class="oculto">
     <h2>Buscar na Bíblia</h2>
-    <p style="color:#6D4C41;line-height:1.5">Digite uma palavra ou tema, por exemplo <b>fé</b>, <b>pastor</b> ou <b>ansiedade</b>, e veja os versículos.</p>
+    <p style="color:var(--suave);line-height:1.5">Digite uma palavra ou tema, por exemplo <b>fé</b>, <b>pastor</b> ou <b>ansiedade</b>, e veja os versículos.</p>
     <input type="search" id="busca" placeholder="Buscar versículos…" oninput="buscar()">
     <div id="resultados"></div>
   </section>
 
-  <section id="tela-conta" class="oculto">
+  <section id="tela-ajustes" class="oculto">
+    <h2>Ajustes</h2>
+
+    <div class="card">
+      <div class="rotulo">Perfil</div>
+      <div class="ajuste-linha"><div><div class="nome">Seu nome</div>
+      <div class="desc">Aparece na saudação da tela inicial.</div></div></div>
+      <input class="campo" id="ajNome" placeholder="Seu nome" autocomplete="name">
+      <button class="primario" onclick="salvarNome()">Salvar nome</button>
+      <span class="ok" id="nomeOk"></span>
+    </div>
+
+    <div class="card">
+      <div class="rotulo">Cores do app</div>
+      <div class="opcoes">
+        <button class="opcao" id="tema-marrom" onclick="definirTema('marrom')"><span class="amostra" style="background:#3E2723"></span>Marrom</button>
+        <button class="opcao" id="tema-azul" onclick="definirTema('azul')"><span class="amostra" style="background:#123A63"></span>Azul</button>
+        <button class="opcao" id="tema-verde" onclick="definirTema('verde')"><span class="amostra" style="background:#1E4630"></span>Verde</button>
+        <button class="opcao" id="tema-vinho" onclick="definirTema('vinho')"><span class="amostra" style="background:#571C2E"></span>Vinho</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="rotulo">Voz da leitura</div>
+      <div class="opcoes">
+        <button class="opcao" id="voz-feminina" onclick="definirVoz('feminina')">Voz feminina</button>
+        <button class="opcao" id="voz-masculina" onclick="definirVoz('masculina')">Voz masculina</button>
+      </div>
+      <div class="linha">
+        <button class="secundario" onclick="ouvirExemplo('feminina')">▶ Ouvir exemplo</button>
+        <button class="secundario" onclick="ouvirExemplo('masculina')">▶ Ouvir exemplo</button>
+        <button class="secundario" onclick="parar()">Parar</button>
+      </div>
+      <p id="infoVoz" style="line-height:1.55;color:var(--suave)"></p>
+      <p style="line-height:1.55;color:var(--suave)">A voz deste app é a voz instalada no seu celular — o app escolhe automaticamente a melhor voz em português, feminina ou masculina. Para uma voz mais natural, instale as vozes em português do <b>Google TTS</b> (Serviços de fala do Google) na Play Store e baixe a voz em português brasileiro nas configurações de texto para fala do aparelho.</p>
+      <div class="linha"><button class="secundario" onclick="abrirVozesAparelho()">Abrir configurações de voz do aparelho</button></div>
+      <div class="ajuste-linha"><div><div class="nome">Velocidade da leitura</div>
+      <div class="desc" id="velDesc">Normal</div></div></div>
+      <input type="range" id="ajVelocidade" min="0.7" max="1.3" step="0.05" oninput="definirVelocidade(this.value)">
+    </div>
+
+    <div class="card">
+      <div class="rotulo">Leitura da Bíblia</div>
+      <div class="ajuste-linha"><div><div class="nome">Tamanho da letra</div>
+      <div class="desc">Vale para o texto dos capítulos.</div></div>
+      <div class="linha" style="margin-top:0">
+        <button class="secundario" onclick="fonte(-1)">A−</button>
+        <button class="secundario" onclick="fonte(1)">A+</button>
+      </div></div>
+      <div class="previa" id="previaFonte">No princípio, Deus criou os céus e a terra.</div>
+    </div>
+
     <h2>Conta</h2>
     <div id="contaDeslogado">
       <div class="card">
@@ -188,6 +257,11 @@
         <div class="linha"><button class="primario" onclick="sair()">Sair da conta</button></div>
       </div>
     </div>
+
+    <div class="card">
+      <div class="rotulo">Sobre</div>
+      <p style="line-height:1.6">Bíblia Falada · texto da Almeida Revisada Imprensa Bíblica (fonte aberta), Bíblia completa offline. A voz é a do seu aparelho, em português.</p>
+    </div>
   </section>
 
   <p class="pequeno">Texto: Almeida Revisada Imprensa Bíblica (fonte aberta).<br>A voz é a do seu aparelho, em português.</p>
@@ -198,7 +272,7 @@
   <button id="nav-biblia" onclick="mostrar('biblia')"><span class="ico">📖</span>Bíblia</button>
   <button id="nav-estudos" onclick="mostrar('estudos')"><span class="ico">🎓</span>Estudos</button>
   <button id="nav-pergunte" onclick="mostrar('pergunte')"><span class="ico">🔎</span>Pergunte</button>
-  <button id="nav-conta" onclick="mostrar('conta')"><span class="ico">👤</span>Conta</button>
+  <button id="nav-ajustes" onclick="mostrar('ajustes')"><span class="ico">⚙️</span>Ajustes</button>
 </nav>
 
 <script>
@@ -234,15 +308,35 @@ var trilhas = [
 
 function diaDoAno(){var a=new Date(),i=new Date(a.getFullYear(),0,0);return Math.floor((a-i)/864e5);}
 function mostrar(tela){
-  ['inicio','biblia','estudos','pergunte','conta'].forEach(function(t){
+  ['inicio','biblia','estudos','pergunte','ajustes'].forEach(function(t){
     document.getElementById('tela-'+t).classList.toggle('oculto',t!==tela);
     document.getElementById('nav-'+t).classList.toggle('ativo',t===tela);
   });
   window.scrollTo(0,0);
 }
-function falar(texto,id,vel){
-  if(window.AndroidTTS){AndroidTTS.speak(texto,id||'fala',vel||0.95);}
-  else if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(texto);u.lang='pt-BR';u.rate=vel||0.95;u.onend=function(){window.onSpeakDone(id||'fala')};speechSynthesis.cancel();speechSynthesis.speak(u);}
+function falar(texto,id,vel,genero){
+  genero=genero||ajustes.voz; vel=vel||ajustes.velocidade;
+  if(window.AndroidTTS){AndroidTTS.speak(texto,id||'fala',vel,genero);}
+  else if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(texto);u.lang='pt-BR';u.rate=vel;
+    var v=escolherVozWeb(genero);if(v)u.voice=v;
+    u.pitch=(genero==='masculina'&&(!v||generoDaVoz(v.name)!=='masculina'))?0.8:1.0;
+    u.onend=function(){window.onSpeakDone(id||'fala')};speechSynthesis.cancel();speechSynthesis.speak(u);}
+}
+function generoDaVoz(nome){
+  nome=(nome||'').toLowerCase();
+  if(/female|feminina|[-_]af[a-z]#|maria|luciana|fernanda|camila|vitoria|francisca|joana/.test(nome))return 'feminina';
+  if(/male|masculina|[-_]pm[a-z]#|daniel|felipe|ricardo|antonio|joao|paulo/.test(nome))return 'masculina';
+  return '';
+}
+function escolherVozWeb(genero){
+  if(!window.speechSynthesis)return null;
+  var vozes=speechSynthesis.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf('pt')===0});
+  if(!vozes.length)return null;
+  vozes.sort(function(a,b){
+    function pontos(v){var p=0;if(v.lang.toLowerCase()==='pt-br')p+=50;
+      if(generoDaVoz(v.name)===genero)p+=100;if(/google|natural|neural/i.test(v.name))p+=30;return p;}
+    return pontos(b)-pontos(a);});
+  return vozes[0];
 }
 function parar(){lendo=false;fila=[];document.getElementById('btnOuvir').textContent='▶ Ouvir';
   document.querySelectorAll('.texto p').forEach(function(p){p.classList.remove('lendo')});
@@ -261,7 +355,8 @@ function montarInicio(){
   var agora=new Date();
   document.getElementById('dataHoje').textContent=agora.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
   var h=agora.getHours();
-  document.getElementById('saudacao').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(usuarioAtual?', '+primeiroNome():'')+'!';
+  var nomeSaudacao=usuarioAtual?primeiroNome():(ajustes.nome?ajustes.nome.split(' ')[0]:'');
+  document.getElementById('saudacao').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(nomeSaudacao?', '+nomeSaudacao:'')+'!';
   refDia=versiculoDoDia();
   document.getElementById('versiculoDia').textContent='“'+refDia.texto+'”';
   document.getElementById('refDia').textContent=BIBLIA[refDia.livro].name+' '+(refDia.cap+1)+':'+(refDia.ver+1);
@@ -276,8 +371,8 @@ function montarInicio(){
     document.getElementById('continuarTitulo').textContent=BIBLIA[p.livro].name+' '+(p.cap+1);}
   else document.getElementById('cardContinuar').style.display='none';
 }
-function ouvirVersiculoDia(){parar();falar(refDia.texto+' '+BIBLIA[refDia.livro].name+', capítulo '+(refDia.cap+1)+', versículo '+(refDia.ver+1),'dia',0.95);}
-function ouvirDevocional(){parar();var d=devocionais[diaDoAno()%devocionais.length];falar(d.t+'. '+d.x,'dev',0.95);}
+function ouvirVersiculoDia(){parar();falar(refDia.texto+' '+BIBLIA[refDia.livro].name+', capítulo '+(refDia.cap+1)+', versículo '+(refDia.ver+1),'dia');}
+function ouvirDevocional(){parar();var d=devocionais[diaDoAno()%devocionais.length];falar(d.t+'. '+d.x,'dev');}
 function abrirRefDia(){abrirCapitulo(refDia.livro,refDia.cap);}
 function continuarLeitura(){var p=lerDados().ultimaLeitura;if(p)abrirCapitulo(p.livro,p.cap);}
 
@@ -318,13 +413,15 @@ function capituloVizinho(d){
   if(cap>=BIBLIA[livroAtual].chapters.length){if(livroAtual<65)abrirCapitulo(livroAtual+1,0);return;}
   abrirCapitulo(livroAtual,cap);
 }
-function fonte(d){tamanhoFonte=Math.max(15,Math.min(28,tamanhoFonte+d*2));document.getElementById('textoCapitulo').style.fontSize=tamanhoFonte+'px';}
+function fonte(d){tamanhoFonte=Math.max(15,Math.min(28,tamanhoFonte+d*2));ajustes.fonte=tamanhoFonte;salvarAjustes();aplicarFonte();}
+function aplicarFonte(){document.getElementById('textoCapitulo').style.fontSize=tamanhoFonte+'px';
+  document.getElementById('previaFonte').style.fontSize=tamanhoFonte+'px';}
 function alternarLeitura(){
   if(lendo){parar();return;}
   fila=BIBLIA[livroAtual].chapters[capituloAtual].slice();
   indiceFila=0;lendo=true;
   document.getElementById('btnOuvir').textContent='⏸ Parar';
-  falar(BIBLIA[livroAtual].name+', capítulo '+(capituloAtual+1),'titulo',parseFloat(document.getElementById('velocidade').value));
+  falar(BIBLIA[livroAtual].name+', capítulo '+(capituloAtual+1),'titulo');
 }
 window.onSpeakDone=function(id){
   if(!lendo)return;
@@ -334,7 +431,7 @@ window.onSpeakDone=function(id){
     var el=document.getElementById('ver-'+indiceFila);
     if(el){el.classList.add('lendo');el.scrollIntoView({behavior:'smooth',block:'center'});}
     var texto=fila[indiceFila];indiceFila++;
-    falar(texto,'ver-'+indiceFila,parseFloat(document.getElementById('velocidade').value));
+    falar(texto,'ver-'+indiceFila);
   }
 };
 function montarEstudos(){
@@ -349,7 +446,7 @@ function montarEstudos(){
   });
   document.getElementById('trilhas').innerHTML=html;
 }
-function ouvirAula(ti,ai){parar();var a=trilhas[ti].aulas[ai];falar(a.t+'. '+a.x,'aula',0.95);}
+function ouvirAula(ti,ai){parar();var a=trilhas[ti].aulas[ai];falar(a.t+'. '+a.x,'aula');}
 function normalizar(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
 function buscar(){
   var q=normalizar(document.getElementById('busca').value.trim());
@@ -364,7 +461,56 @@ function buscar(){
           achados++;
         }
       }
-  div.innerHTML=achados?html:'<p style="color:#6D4C41">Nenhum versículo encontrado.</p>';
+  div.innerHTML=achados?html:'<p style="color:var(--suave)">Nenhum versículo encontrado.</p>';
+}
+
+/* ===== Ajustes (tema, voz, velocidade, fonte, nome) ===== */
+var ajustes={tema:'marrom',voz:'feminina',velocidade:0.95,fonte:19,nome:''};
+try{var ajSalvos=JSON.parse(localStorage.getItem('bf_ajustes')||'{}');
+  for(var k in ajSalvos)ajustes[k]=ajSalvos[k];}catch(e){}
+function salvarAjustes(){localStorage.setItem('bf_ajustes',JSON.stringify(ajustes));}
+function aplicarAjustes(){
+  document.body.className=ajustes.tema==='marrom'?'':'tema-'+ajustes.tema;
+  ['marrom','azul','verde','vinho'].forEach(function(t){
+    document.getElementById('tema-'+t).classList.toggle('ativa',ajustes.tema===t);});
+  ['feminina','masculina'].forEach(function(v){
+    document.getElementById('voz-'+v).classList.toggle('ativa',ajustes.voz===v);});
+  document.getElementById('btnVoz').textContent='Voz '+ajustes.voz;
+  document.getElementById('ajVelocidade').value=ajustes.velocidade;
+  document.getElementById('velocidade').value=String(ajustes.velocidade);
+  document.getElementById('velDesc').textContent=
+    ajustes.velocidade<0.9?'Lenta':ajustes.velocidade>1.05?'Rápida':'Normal';
+  tamanhoFonte=ajustes.fonte||19;aplicarFonte();
+  document.getElementById('ajNome').value=ajustes.nome||'';
+  atualizarInfoVoz();
+}
+function definirTema(t){ajustes.tema=t;salvarAjustes();aplicarAjustes();}
+function definirVoz(v){ajustes.voz=v;salvarAjustes();aplicarAjustes();}
+function alternarVoz(){definirVoz(ajustes.voz==='feminina'?'masculina':'feminina');}
+function definirVelocidade(v){ajustes.velocidade=parseFloat(v);salvarAjustes();aplicarAjustes();}
+function salvarNome(){
+  ajustes.nome=document.getElementById('ajNome').value.trim();salvarAjustes();
+  if(usuarioAtual&&ajustes.nome){var u=lerUsuarios();if(u[usuarioAtual]){u[usuarioAtual].nome=ajustes.nome;salvarUsuarios(u);}}
+  document.getElementById('nomeOk').textContent=' ✓ Salvo';
+  if(BIBLIA)montarInicio();atualizarConta();
+}
+function ouvirExemplo(genero){
+  parar();
+  falar('O Senhor é o meu pastor; nada me faltará.','exemplo',ajustes.velocidade,genero);
+}
+function atualizarInfoVoz(){
+  var el=document.getElementById('infoVoz');if(!el)return;
+  if(window.AndroidTTS&&AndroidTTS.voiceInfo){
+    try{var info=JSON.parse(AndroidTTS.voiceInfo(ajustes.voz));
+      el.textContent=info.nome?('Voz que será usada: '+info.nome+' ('+info.total+' vozes em português no aparelho).')
+        :'Nenhuma voz em português encontrada no aparelho. Instale as vozes do Google TTS.';
+      return;}catch(e){}
+  }
+  var v=escolherVozWeb(ajustes.voz);
+  el.textContent=v?('Voz que será usada: '+v.name+'.'):'';
+}
+function abrirVozesAparelho(){
+  if(window.AndroidTTS&&AndroidTTS.openTtsSettings)AndroidTTS.openTtsSettings();
 }
 
 /* ===== Conta local (usuário e senha, dados só neste aparelho) ===== */
@@ -443,6 +589,7 @@ function sha256(ascii){
     result+=((b<16)?0:'')+b.toString(16);}}
   return result;
 }
+aplicarAjustes();
 atualizarConta();
 fetch('biblia.json').then(function(r){return r.json()}).then(function(d){
   BIBLIA=d;montarInicio();testamento(0);montarEstudos();
