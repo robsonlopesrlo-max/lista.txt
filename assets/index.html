@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bíblia Falada</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#F7F1E5;color:#2B1B12;padding-bottom:84px}
+  header{background:linear-gradient(160deg,#5D4037,#3E2723);color:#FFF8E1;padding:28px 20px 22px;border-radius:0 0 28px 28px}
+  header .data{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#FFCC80}
+  header h1{margin:6px 0 0;font-family:Georgia,serif;font-size:30px;font-weight:600}
+  header .sub{margin-top:4px;color:#D7CCC8;font-size:14px}
+  main{padding:16px;max-width:640px;margin:0 auto}
+  .card{background:#FFFDF7;border:1px solid #E8DCC8;border-radius:20px;padding:18px;margin-bottom:14px;box-shadow:0 2px 8px rgba(62,39,35,.06)}
+  .rotulo{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#A1887F;font-weight:700}
+  .versiculo{font-family:Georgia,serif;font-size:20px;line-height:1.55;margin:10px 0}
+  .ref{font-weight:700;color:#6D4C41}
+  button{border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+  .primario{background:#3E2723;color:#FFF8E1}
+  .secundario{background:#EFE6D5;color:#3E2723}
+  .linha{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  h2{font-family:Georgia,serif;font-size:22px;margin:18px 0 10px}
+  .grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .livro{background:#FFFDF7;border:1px solid #E8DCC8;border-radius:16px;padding:14px;text-align:left;font-size:16px;color:#2B1B12;width:100%}
+  .livro small{display:block;color:#A1887F;font-weight:400;margin-top:3px;font-size:13px}
+  .abas{display:flex;background:#EFE6D5;border-radius:999px;padding:4px;margin:12px 0}
+  .abas button{flex:1;background:transparent;color:#6D4C41;padding:10px}
+  .abas button.ativo{background:#3E2723;color:#FFF8E1}
+  .capitulos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .capitulos button{background:#FFFDF7;border:1px solid #E8DCC8;color:#3E2723;padding:12px 0;border-radius:12px}
+  .texto{font-family:Georgia,serif;line-height:1.75}
+  .texto p{margin:0 0 10px;padding:4px 8px;border-radius:8px}
+  .texto .num{color:#B08D57;font-size:.72em;vertical-align:super;margin-right:4px;font-family:system-ui}
+  .texto p.lendo{background:#F3E5C0}
+  nav{position:fixed;left:0;right:0;bottom:0;background:#FFFDF7;border-top:1px solid #E8DCC8;display:flex;padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
+  nav button{flex:1;background:transparent;color:#8D6E63;font-size:13px;padding:8px 0;border-radius:14px}
+  nav button.ativo{background:#EFE6D5;color:#3E2723}
+  nav .ico{display:block;font-size:20px;margin-bottom:2px}
+  input[type=search]{width:100%;padding:14px 18px;border-radius:999px;border:1px solid #E8DCC8;font-size:16px;background:#FFFDF7}
+  .campo{width:100%;padding:14px 18px;border-radius:14px;border:1px solid #E8DCC8;font-size:16px;background:#FFFDF7;margin:6px 0 12px}
+  label.rot{display:block;font-weight:700;color:#6D4C41;font-size:14px}
+  .erro{color:#B71C1C;font-weight:700;min-height:20px;margin:8px 0}
+  .ok{color:#2E7D32;font-weight:700}
+  .resultado{padding:12px 4px;border-bottom:1px solid #EFE6D5}
+  .resultado p{margin:4px 0;font-family:Georgia,serif;line-height:1.5}
+  .oculto{display:none}
+  .player{position:sticky;top:0;background:#3E2723;color:#FFF8E1;border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:10px;margin-bottom:14px;z-index:5}
+  .player button{background:#FFF8E1;color:#3E2723;padding:9px 16px;font-size:14px}
+  .player select{border-radius:999px;padding:8px;border:0;font-size:14px}
+  .voltar{background:none;color:#6D4C41;padding:6px 0;font-size:16px}
+  .trilha h3{margin:4px 0;font-family:Georgia,serif}
+  .aula{padding:10px 0;border-bottom:1px solid #EFE6D5}
+  .aula p{margin:6px 0;line-height:1.6;color:#4E342E}
+  .pequeno{font-size:13px;color:#A1887F;text-align:center;margin-top:18px;line-height:1.5}
+</style>
+</head>
+<body>
+<header>
+  <div class="data" id="dataHoje"></div>
+  <h1 id="saudacao">Bom dia, Robson!</h1>
+  <div class="sub">Bíblia Falada · Almeida Revisada</div>
+</header>
+<main>
+  <section id="tela-inicio">
+    <div class="card">
+      <div class="rotulo">Versículo do dia</div>
+      <div class="versiculo" id="versiculoDia">Carregando…</div>
+      <div class="ref" id="refDia"></div>
+      <div class="linha">
+        <button class="primario" onclick="ouvirVersiculoDia()">▶ Ouvir</button>
+        <button class="secundario" onclick="abrirRefDia()">Ler o capítulo</button>
+      </div>
+    </div>
+    <div class="card" id="cardConta" style="display:none">
+      <div class="rotulo">Sua conta</div>
+      <p style="line-height:1.6;margin:8px 0 0">Entre ou crie uma conta para salvar seus dados neste aparelho: onde parou de ler, devocional e progresso dos estudos.</p>
+      <div class="linha"><button class="primario" onclick="mostrar('conta')">Entrar ou criar conta</button></div>
+    </div>
+    <div class="card" id="cardContinuar" style="display:none">
+      <div class="rotulo">Continue de onde parou</div>
+      <div class="versiculo" id="continuarTitulo" style="font-size:18px"></div>
+      <div class="linha"><button class="primario" onclick="continuarLeitura()">Continuar lendo</button></div>
+    </div>
+    <div class="card">
+      <div class="rotulo">Devocional de hoje</div>
+      <div class="versiculo" id="devocionalTitulo" style="font-size:19px"></div>
+      <p id="devocionalTexto" style="line-height:1.65;margin:0"></p>
+      <div class="linha">
+        <button class="primario" onclick="ouvirDevocional()">▶ Ouvir devocional</button>
+        <button class="secundario" onclick="parar()">Parar</button>
+        <button class="secundario" id="btnDevocional" onclick="concluirDevocional()">Concluir devocional</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="rotulo">Ir para</div>
+      <div class="linha">
+        <button class="secundario" onclick="mostrar('biblia')">📖 Ler a Bíblia</button>
+        <button class="secundario" onclick="mostrar('estudos')">🎓 Trilhas de estudo</button>
+        <button class="secundario" onclick="mostrar('pergunte')">🔎 Buscar versículos</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-biblia" class="oculto">
+    <div id="listaLivros">
+      <h2>Bíblia</h2>
+      <div class="abas">
+        <button id="abaAT" class="ativo" onclick="testamento(0)">Antigo · 39</button>
+        <button id="abaNT" onclick="testamento(1)">Novo · 27</button>
+      </div>
+      <div class="grade" id="gradeLivros"></div>
+    </div>
+    <div id="listaCapitulos" class="oculto">
+      <button class="voltar" onclick="voltarLivros()">‹ Livros</button>
+      <h2 id="tituloLivro"></h2>
+      <div class="capitulos" id="gradeCapitulos"></div>
+    </div>
+    <div id="leitor" class="oculto">
+      <button class="voltar" onclick="voltarCapitulos()">‹ Capítulos</button>
+      <h2 id="tituloCapitulo"></h2>
+      <div class="player">
+        <button id="btnOuvir" onclick="alternarLeitura()">▶ Ouvir</button>
+        <button onclick="parar()">Parar</button>
+        <label style="font-size:13px">Voz
+          <select id="velocidade">
+            <option value="0.8">Lenta</option>
+            <option value="0.95" selected>Normal</option>
+            <option value="1.1">Rápida</option>
+          </select>
+        </label>
+        <button onclick="fonte(-1)">A−</button>
+        <button onclick="fonte(1)">A+</button>
+      </div>
+      <div class="texto" id="textoCapitulo" style="font-size:19px"></div>
+      <div class="linha">
+        <button class="secundario" onclick="capituloVizinho(-1)">‹ Anterior</button>
+        <button class="secundario" onclick="capituloVizinho(1)">Próximo ›</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tela-estudos" class="oculto">
+    <h2>Estudos</h2>
+    <div id="trilhas"></div>
+  </section>
+
+  <section id="tela-pergunte" class="oculto">
+    <h2>Buscar na Bíblia</h2>
+    <p style="color:#6D4C41;line-height:1.5">Digite uma palavra ou tema, por exemplo <b>fé</b>, <b>pastor</b> ou <b>ansiedade</b>, e veja os versículos.</p>
+    <input type="search" id="busca" placeholder="Buscar versículos…" oninput="buscar()">
+    <div id="resultados"></div>
+  </section>
+
+  <section id="tela-conta" class="oculto">
+    <h2>Conta</h2>
+    <div id="contaDeslogado">
+      <div class="card">
+        <div class="rotulo">Entrar</div>
+        <p style="line-height:1.6">Use seu usuário e senha para ver seus dados salvos neste aparelho.</p>
+        <label class="rot" for="loginUsuario">Usuário</label>
+        <input class="campo" id="loginUsuario" autocomplete="username" autocapitalize="none">
+        <label class="rot" for="loginSenha">Senha</label>
+        <input class="campo" id="loginSenha" type="password" autocomplete="current-password">
+        <div class="erro" id="loginErro"></div>
+        <button class="primario" onclick="entrar()">Entrar</button>
+      </div>
+      <div class="card">
+        <div class="rotulo">Criar conta</div>
+        <p style="line-height:1.6">A conta fica só neste aparelho. Guarde bem a senha: sem e-mail cadastrado, não há como recuperar.</p>
+        <label class="rot" for="cadNome">Seu nome</label>
+        <input class="campo" id="cadNome" autocomplete="name">
+        <label class="rot" for="cadUsuario">Usuário</label>
+        <input class="campo" id="cadUsuario" autocomplete="username" autocapitalize="none">
+        <label class="rot" for="cadSenha">Senha</label>
+        <input class="campo" id="cadSenha" type="password" autocomplete="new-password">
+        <label class="rot" for="cadSenha2">Confirmar senha</label>
+        <input class="campo" id="cadSenha2" type="password" autocomplete="new-password">
+        <div class="erro" id="cadErro"></div>
+        <button class="primario" onclick="criarConta()">Criar conta</button>
+      </div>
+    </div>
+    <div id="contaLogado" class="oculto">
+      <div class="card">
+        <div class="rotulo">Você entrou como</div>
+        <div class="versiculo" id="contaNome" style="font-size:22px"></div>
+        <p style="line-height:1.6;margin:0">Seus dados ficam salvos neste aparelho, separados dos dados de outras contas: onde parou de ler, devocional concluído e progresso dos estudos.</p>
+        <div class="linha"><button class="primario" onclick="sair()">Sair da conta</button></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="pequeno">Texto: Almeida Revisada Imprensa Bíblica (fonte aberta).<br>A voz é a do seu aparelho, em português.</p>
+</main>
+
+<nav>
+  <button id="nav-inicio" class="ativo" onclick="mostrar('inicio')"><span class="ico">⌂</span>Início</button>
+  <button id="nav-biblia" onclick="mostrar('biblia')"><span class="ico">📖</span>Bíblia</button>
+  <button id="nav-estudos" onclick="mostrar('estudos')"><span class="ico">🎓</span>Estudos</button>
+  <button id="nav-pergunte" onclick="mostrar('pergunte')"><span class="ico">🔎</span>Pergunte</button>
+  <button id="nav-conta" onclick="mostrar('conta')"><span class="ico">👤</span>Conta</button>
+</nav>
+
+<script>
+var BIBLIA = null, livroAtual = 0, capituloAtual = 0, testamentoAtual = 0;
+var lendo = false, fila = [], indiceFila = 0, tamanhoFonte = 19;
+var devocionais = [
+  {t:"Confiança para hoje", x:"Quando o coração fica inquieto, a Palavra nos chama a entregar o caminho ao Senhor. Respire fundo, ore com calma e dê um passo de cada vez: Deus cuida de você em cada detalhe do dia."},
+  {t:"Força na fraqueza", x:"Nos dias em que as forças parecem pequenas, lembre-se: a graça de Deus é suficiente. Ele não pede que você seja forte sozinho, mas que confie nEle."},
+  {t:"Paz no meio da pressa", x:"A pressa rouba a paz, mas a presença de Deus a devolve. Separe alguns minutos, ouça um salmo e deixe a alma descansar."},
+  {t:"Gratidão que renova", x:"Agradecer muda o olhar. Liste três bênçãos de hoje, por menores que pareçam, e reconheça a mão de Deus em cada uma."},
+  {t:"Amor que se pratica", x:"Amar a Deus aparece no trato com as pessoas: uma palavra mansa, um perdão liberado, uma ajuda oferecida. Hoje, escolha praticar esse amor."},
+  {t:"Esperança que não decepciona", x:"A esperança em Cristo não é ilusão: é âncora firme. Mesmo quando não vemos saída, Deus continua trabalhando."},
+  {t:"Descanso para a alma", x:"Jesus convida os cansados a virem a Ele. Deixe o peso aos pés do Senhor e receba o descanso que só Ele dá."}
+];
+var trilhas = [
+  {t:"Conduta Cristã", aulas:[
+    {t:"Santidade como resposta", x:"A santidade não é peso, é resposta de gratidão a quem nos salvou. Começa nas pequenas escolhas do dia a dia."},
+    {t:"Palavras que edificam", x:"A boca fala do que o coração está cheio. Antes de responder, ore; prefira palavras que constroem."},
+    {t:"Perdão que liberta", x:"Perdoar não apaga o que houve, mas solta o coração da prisão da mágoa. Deus nos perdoou primeiro."}]},
+  {t:"A Segunda Vinda de Cristo", aulas:[
+    {t:"A promessa", x:"Jesus prometeu voltar. Essa promessa não é para gerar medo, mas esperança e vigilância serena."},
+    {t:"Viver preparado", x:"Estar preparado é viver hoje em fidelidade: orando, amando e fazendo o bem enquanto espera."},
+    {t:"Consolo para os que creem", x:"A volta de Cristo é consolo: haverá ressurreição, justiça e vida eterna com o Senhor."}]},
+  {t:"Salmos para a alma", aulas:[
+    {t:"O Senhor é o meu pastor", x:"O Salmo 23 mostra um Deus que guia, alimenta e protege. Nada nos falta quando Ele está perto."},
+    {t:"Refúgio na angústia", x:"Nos salmos, Davi derrama o coração diante de Deus. Você também pode orar com sinceridade."},
+    {t:"Louvor em todo tempo", x:"Louvar não depende das circunstâncias. A gratidão abre os olhos para a bondade de Deus."}]},
+  {t:"Fé que move montanhas", aulas:[
+    {t:"O que é fé", x:"Fé é confiar em Deus mesmo sem ver tudo. Ela cresce ouvindo a Palavra e obedecendo passo a passo."},
+    {t:"Fé e oração", x:"A oração da fé entrega o pedido a Deus e descansa na resposta dEle, no tempo dEle."},
+    {t:"Fé que persevera", x:"Perseverar é continuar crendo nos dias difíceis. Deus honra quem não desiste."}]}
+];
+
+function diaDoAno(){var a=new Date(),i=new Date(a.getFullYear(),0,0);return Math.floor((a-i)/864e5);}
+function mostrar(tela){
+  ['inicio','biblia','estudos','pergunte','conta'].forEach(function(t){
+    document.getElementById('tela-'+t).classList.toggle('oculto',t!==tela);
+    document.getElementById('nav-'+t).classList.toggle('ativo',t===tela);
+  });
+  window.scrollTo(0,0);
+}
+function falar(texto,id,vel){
+  if(window.AndroidTTS){AndroidTTS.speak(texto,id||'fala',vel||0.95);}
+  else if(window.speechSynthesis){var u=new SpeechSynthesisUtterance(texto);u.lang='pt-BR';u.rate=vel||0.95;u.onend=function(){window.onSpeakDone(id||'fala')};speechSynthesis.cancel();speechSynthesis.speak(u);}
+}
+function parar(){lendo=false;fila=[];document.getElementById('btnOuvir').textContent='▶ Ouvir';
+  document.querySelectorAll('.texto p').forEach(function(p){p.classList.remove('lendo')});
+  if(window.AndroidTTS)AndroidTTS.stop(); else if(window.speechSynthesis)speechSynthesis.cancel();}
+
+function versiculoDoDia(){
+  var total=0;BIBLIA.forEach(function(l){l.chapters.forEach(function(c){total+=c.length})});
+  var alvo=(diaDoAno()*7919)%total,cont=0;
+  for(var i=0;i<BIBLIA.length;i++)for(var j=0;j<BIBLIA[i].chapters.length;j++)for(var k=0;k<BIBLIA[i].chapters[j].length;k++){
+    if(cont===alvo)return{livro:i,cap:j,ver:k,texto:BIBLIA[i].chapters[j][k]};
+    cont++;
+  }
+}
+var refDia=null;
+function montarInicio(){
+  var agora=new Date();
+  document.getElementById('dataHoje').textContent=agora.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+  var h=agora.getHours();
+  document.getElementById('saudacao').textContent=(h<12?'Bom dia':h<18?'Boa tarde':'Boa noite')+(usuarioAtual?', '+primeiroNome():'')+'!';
+  refDia=versiculoDoDia();
+  document.getElementById('versiculoDia').textContent='“'+refDia.texto+'”';
+  document.getElementById('refDia').textContent=BIBLIA[refDia.livro].name+' '+(refDia.cap+1)+':'+(refDia.ver+1);
+  var dev=devocionais[diaDoAno()%devocionais.length];
+  document.getElementById('devocionalTitulo').textContent=dev.t;
+  document.getElementById('devocionalTexto').textContent=dev.x;
+  document.getElementById('cardConta').style.display=usuarioAtual?'none':'block';
+  var dados=lerDados();
+  document.getElementById('btnDevocional').textContent=(dados.devocionalDia===chaveHoje())?'✓ Devocional concluído':'Concluir devocional';
+  if(dados.ultimaLeitura){var p=dados.ultimaLeitura;
+    document.getElementById('cardContinuar').style.display='block';
+    document.getElementById('continuarTitulo').textContent=BIBLIA[p.livro].name+' '+(p.cap+1);}
+  else document.getElementById('cardContinuar').style.display='none';
+}
+function ouvirVersiculoDia(){parar();falar(refDia.texto+' '+BIBLIA[refDia.livro].name+', capítulo '+(refDia.cap+1)+', versículo '+(refDia.ver+1),'dia',0.95);}
+function ouvirDevocional(){parar();var d=devocionais[diaDoAno()%devocionais.length];falar(d.t+'. '+d.x,'dev',0.95);}
+function abrirRefDia(){abrirCapitulo(refDia.livro,refDia.cap);}
+function continuarLeitura(){var p=lerDados().ultimaLeitura;if(p)abrirCapitulo(p.livro,p.cap);}
+
+function testamento(t){testamentoAtual=t;
+  document.getElementById('abaAT').classList.toggle('ativo',t===0);
+  document.getElementById('abaNT').classList.toggle('ativo',t===1);
+  var ini=t===0?0:39,fim=t===0?39:66,html='';
+  for(var i=ini;i<fim;i++)html+='<button class="livro" onclick="abrirLivro('+i+')">'+BIBLIA[i].name+'<small>'+BIBLIA[i].chapters.length+' capítulos</small></button>';
+  document.getElementById('gradeLivros').innerHTML=html;
+}
+function abrirLivro(i){livroAtual=i;
+  document.getElementById('listaLivros').classList.add('oculto');
+  document.getElementById('leitor').classList.add('oculto');
+  document.getElementById('listaCapitulos').classList.remove('oculto');
+  document.getElementById('tituloLivro').textContent=BIBLIA[i].name;
+  var html='';
+  for(var j=0;j<BIBLIA[i].chapters.length;j++)html+='<button onclick="abrirCapitulo('+i+','+j+')">'+(j+1)+'</button>';
+  document.getElementById('gradeCapitulos').innerHTML=html;
+  window.scrollTo(0,0);
+}
+function voltarLivros(){document.getElementById('listaCapitulos').classList.add('oculto');document.getElementById('listaLivros').classList.remove('oculto');}
+function voltarCapitulos(){parar();abrirLivro(livroAtual);}
+function abrirCapitulo(livro,cap){
+  parar();livroAtual=livro;capituloAtual=cap;mostrar('biblia');
+  document.getElementById('listaLivros').classList.add('oculto');
+  document.getElementById('listaCapitulos').classList.add('oculto');
+  document.getElementById('leitor').classList.remove('oculto');
+  document.getElementById('tituloCapitulo').textContent=BIBLIA[livro].name+' '+(cap+1);
+  var html='';
+  BIBLIA[livro].chapters[cap].forEach(function(v,i){html+='<p id="ver-'+i+'"><span class="num">'+(i+1)+'</span>'+v+'</p>';});
+  document.getElementById('textoCapitulo').innerHTML=html;
+  var d=lerDados();d.ultimaLeitura={livro:livro,cap:cap};salvarDados(d);
+  window.scrollTo(0,0);
+}
+function capituloVizinho(d){
+  var cap=capituloAtual+d;
+  if(cap<0){if(livroAtual>0)abrirCapitulo(livroAtual-1,BIBLIA[livroAtual-1].chapters.length-1);return;}
+  if(cap>=BIBLIA[livroAtual].chapters.length){if(livroAtual<65)abrirCapitulo(livroAtual+1,0);return;}
+  abrirCapitulo(livroAtual,cap);
+}
+function fonte(d){tamanhoFonte=Math.max(15,Math.min(28,tamanhoFonte+d*2));document.getElementById('textoCapitulo').style.fontSize=tamanhoFonte+'px';}
+function alternarLeitura(){
+  if(lendo){parar();return;}
+  fila=BIBLIA[livroAtual].chapters[capituloAtual].slice();
+  indiceFila=0;lendo=true;
+  document.getElementById('btnOuvir').textContent='⏸ Parar';
+  falar(BIBLIA[livroAtual].name+', capítulo '+(capituloAtual+1),'titulo',parseFloat(document.getElementById('velocidade').value));
+}
+window.onSpeakDone=function(id){
+  if(!lendo)return;
+  if(id==='titulo'||id.indexOf('ver-')===0){
+    if(indiceFila>=fila.length){parar();return;}
+    document.querySelectorAll('.texto p').forEach(function(p){p.classList.remove('lendo')});
+    var el=document.getElementById('ver-'+indiceFila);
+    if(el){el.classList.add('lendo');el.scrollIntoView({behavior:'smooth',block:'center'});}
+    var texto=fila[indiceFila];indiceFila++;
+    falar(texto,'ver-'+indiceFila,parseFloat(document.getElementById('velocidade').value));
+  }
+};
+function montarEstudos(){
+  var html='';
+  trilhas.forEach(function(tr,ti){
+    html+='<div class="card trilha"><div class="rotulo">Trilha</div><h3>'+tr.t+'</h3>';
+    tr.aulas.forEach(function(a,ai){
+      var feita=lerDados().aulas.indexOf(ti+'-'+ai)>=0;
+      html+='<div class="aula"><b>Aula '+(ai+1)+' · '+a.t+(feita?' ✓':'')+'</b><p>'+a.x+'</p><button class="secundario" onclick="ouvirAula('+ti+','+ai+')">▶ Ouvir aula</button> <button class="secundario" onclick="concluirAula('+ti+','+ai+')">'+(feita?'Concluída ✓':'Marcar como concluída')+'</button></div>';
+    });
+    html+='</div>';
+  });
+  document.getElementById('trilhas').innerHTML=html;
+}
+function ouvirAula(ti,ai){parar();var a=trilhas[ti].aulas[ai];falar(a.t+'. '+a.x,'aula',0.95);}
+function normalizar(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function buscar(){
+  var q=normalizar(document.getElementById('busca').value.trim());
+  var div=document.getElementById('resultados');
+  if(q.length<3){div.innerHTML='';return;}
+  var html='',achados=0;
+  for(var i=0;i<BIBLIA.length&&achados<40;i++)
+    for(var j=0;j<BIBLIA[i].chapters.length&&achados<40;j++)
+      for(var k=0;k<BIBLIA[i].chapters[j].length&&achados<40;k++){
+        if(normalizar(BIBLIA[i].chapters[j][k]).indexOf(q)>=0){
+          html+='<div class="resultado"><span class="ref">'+BIBLIA[i].name+' '+(j+1)+':'+(k+1)+'</span><p>'+BIBLIA[i].chapters[j][k]+'</p><button class="secundario" onclick="abrirCapitulo('+i+','+j+')">Ler capítulo</button></div>';
+          achados++;
+        }
+      }
+  div.innerHTML=achados?html:'<p style="color:#6D4C41">Nenhum versículo encontrado.</p>';
+}
+
+/* ===== Conta local (usuário e senha, dados só neste aparelho) ===== */
+var usuarioAtual = localStorage.getItem('bf_sessao') || null;
+function lerUsuarios(){try{return JSON.parse(localStorage.getItem('bf_usuarios')||'{}')}catch(e){return{}}}
+function salvarUsuarios(u){localStorage.setItem('bf_usuarios',JSON.stringify(u));}
+function chaveDados(){return usuarioAtual?'bf_dados_'+usuarioAtual:'bf_dados_visitante';}
+function lerDados(){try{var d=JSON.parse(localStorage.getItem(chaveDados())||'{}');if(!d.aulas)d.aulas=[];return d;}catch(e){return{aulas:[]}}}
+function salvarDados(d){localStorage.setItem(chaveDados(),JSON.stringify(d));}
+function primeiroNome(){var u=lerUsuarios()[usuarioAtual];return u&&u.nome?u.nome.split(' ')[0]:usuarioAtual;}
+function chaveHoje(){var a=new Date();return a.getFullYear()+'-'+(a.getMonth()+1)+'-'+a.getDate();}
+function concluirDevocional(){var d=lerDados();d.devocionalDia=chaveHoje();salvarDados(d);montarInicio();}
+function concluirAula(ti,ai){var d=lerDados(),k=ti+'-'+ai;if(d.aulas.indexOf(k)<0)d.aulas.push(k);salvarDados(d);montarEstudos();}
+function atualizarConta(){
+  document.getElementById('contaDeslogado').classList.toggle('oculto',!!usuarioAtual);
+  document.getElementById('contaLogado').classList.toggle('oculto',!usuarioAtual);
+  if(usuarioAtual){var u=lerUsuarios()[usuarioAtual];
+    document.getElementById('contaNome').textContent=(u&&u.nome?u.nome+' ':'')+'(@'+usuarioAtual+')';}
+  if(BIBLIA){montarInicio();montarEstudos();}
+}
+function criarConta(){
+  var nome=document.getElementById('cadNome').value.trim();
+  var usuario=document.getElementById('cadUsuario').value.trim().toLowerCase();
+  var senha=document.getElementById('cadSenha').value;
+  var senha2=document.getElementById('cadSenha2').value;
+  var erro=document.getElementById('cadErro');
+  if(usuario.length<3){erro.textContent='O usuário precisa ter pelo menos 3 letras.';return;}
+  if(senha.length<4){erro.textContent='A senha precisa ter pelo menos 4 caracteres.';return;}
+  if(senha!==senha2){erro.textContent='As senhas não conferem.';return;}
+  var usuarios=lerUsuarios();
+  if(usuarios[usuario]){erro.textContent='Esse usuário já existe. Tente entrar.';return;}
+  var salt='';for(var i=0;i<16;i++)salt+='0123456789abcdef'[Math.floor(Math.random()*16)];
+  usuarios[usuario]={nome:nome||usuario,salt:salt,hash:sha256(salt+':'+senha),criado:Date.now()};
+  salvarUsuarios(usuarios);
+  /* dados de visitante passam para a primeira conta criada */
+  var primeiraConta=Object.keys(usuarios).length===1;
+  var visitante=primeiraConta?localStorage.getItem('bf_dados_visitante'):null;
+  var antiga=localStorage.getItem('ultimaLeitura');
+  if(visitante&&!localStorage.getItem('bf_dados_'+usuario))localStorage.setItem('bf_dados_'+usuario,visitante);
+  else if(primeiraConta&&antiga&&!localStorage.getItem('bf_dados_'+usuario))
+    localStorage.setItem('bf_dados_'+usuario,JSON.stringify({ultimaLeitura:JSON.parse(antiga),aulas:[]}));
+  usuarioAtual=usuario;localStorage.setItem('bf_sessao',usuario);
+  erro.textContent='';atualizarConta();mostrar('inicio');
+}
+function entrar(){
+  var usuario=document.getElementById('loginUsuario').value.trim().toLowerCase();
+  var senha=document.getElementById('loginSenha').value;
+  var erro=document.getElementById('loginErro');
+  var u=lerUsuarios()[usuario];
+  if(!u){erro.textContent='Usuário não encontrado. Crie uma conta abaixo.';return;}
+  if(sha256(u.salt+':'+senha)!==u.hash){erro.textContent='Senha incorreta.';return;}
+  usuarioAtual=usuario;localStorage.setItem('bf_sessao',usuario);
+  erro.textContent='';atualizarConta();mostrar('inicio');
+}
+function sair(){usuarioAtual=null;localStorage.removeItem('bf_sessao');atualizarConta();mostrar('inicio');}
+/* SHA-256 (implementação compacta, para guardar a senha com hash + salt) */
+function sha256(ascii){
+  function rr(v,a){return (v>>>a)|(v<<(32-a));}
+  var mp=Math.pow,mw=mp(2,32),result='',words=[],bitLen=ascii.length*8;
+  var hash=sha256.h=sha256.h||[],k=sha256.k=sha256.k||[],pc=k.length,isComp={};
+  for(var cand=2;pc<64;cand++){if(!isComp[cand]){for(var i=0;i<313;i+=cand)isComp[i]=cand;
+    hash[pc]=(mp(cand,.5)*mw)|0;k[pc++]=(mp(cand,1/3)*mw)|0;}}
+  ascii+='\x80';while(ascii.length%64-56)ascii+='\x00';
+  for(var i=0;i<ascii.length;i++){var j=ascii.charCodeAt(i);if(j>>8)return sha256(unescape(encodeURIComponent(ascii)));
+    words[i>>2]|=j<<((3-i)%4)*8;}
+  words[words.length]=(bitLen/mw)|0;words[words.length]=bitLen;
+  for(var j=0;j<words.length;){
+    var w=words.slice(j,j+=16),oh=hash;hash=hash.slice(0,8);
+    for(var i=0;i<64;i++){var w15=w[i-15],w2=w[i-2],a=hash[0],e=hash[4];
+      var t1=hash[7]+(rr(e,6)^rr(e,11)^rr(e,25))+((e&hash[5])^((~e)&hash[6]))+k[i]
+        +(w[i]=(i<16)?w[i]:(w[i-16]+(rr(w15,7)^rr(w15,18)^(w15>>>3))+w[i-7]+(rr(w2,17)^rr(w2,19)^(w2>>>10)))|0);
+      var t2=(rr(a,2)^rr(a,13)^rr(a,22))+((a&hash[1])^(a&hash[2])^(hash[1]&hash[2]));
+      hash=[(t1+t2)|0].concat(hash);hash[4]=(hash[4]+t1)|0;}
+    for(var i=0;i<8;i++)hash[i]=(hash[i]+oh[i])|0;}
+  for(var i=0;i<8;i++){for(var j=3;j+1;j--){var b=(hash[i]>>(j*8))&255;
+    result+=((b<16)?0:'')+b.toString(16);}}
+  return result;
+}
+atualizarConta();
+fetch('biblia.json').then(function(r){return r.json()}).then(function(d){
+  BIBLIA=d;montarInicio();testamento(0);montarEstudos();
+}).catch(function(){document.getElementById('versiculoDia').textContent='Não foi possível carregar o texto.';});
+</script>
+</body>
+</html>
